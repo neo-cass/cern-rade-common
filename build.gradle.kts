@@ -7,22 +7,16 @@ plugins {
     id("cern.devops.cbng.publication")
 }
 
-configurations.configureEach {
-    resolutionStrategy.cacheChangingModulesFor(0, "seconds")
-}
-
 repositories {
     mavenCentral()
-    // CERN LS3 baseline (Java 21, Spring 7) snapshots
-    maven { url = uri("https://acc-repo-prod.cern.ch/repository/baseline") }
 }
 
 dependencies {
-    implementation("cern.cmw:cmw-data:11.0.0-SNAPSHOT")
-    implementation("cern.japc:japc-value:9.0.1-SNAPSHOT")
-    implementation("cern.japc:japc:9.0.1-SNAPSHOT")
-    implementation("org.apache.commons:commons-lang3:3.20.0")
-    implementation("com.google.code.gson:gson:2.13.2")
+    implementation("cern.cmw:cmw-data:PRO")
+    implementation("cern.japc:japc-value:PRO")
+    implementation("cern.japc:japc:PRO")
+    implementation("org.apache.commons:commons-lang3:PRO")
+    implementation("com.google.code.gson:gson:PRO")
 }
 
 tasks.named<Jar>("jar") {
